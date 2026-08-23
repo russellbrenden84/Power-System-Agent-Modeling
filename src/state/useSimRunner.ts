@@ -11,6 +11,11 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Assumptions } from '../sim/assumptions.ts';
 import type { ScenarioConfig } from '../sim/scenarioConfig.ts';
 import type { RunComplete, RunRequest, WorkerOut } from '../sim/worker.ts';
+// Imported as an inlined worker so the whole app can also be bundled into a
+// single self-contained HTML file, which is how it gets hosted for people who
+// cannot run a dev server. Vite inlines the worker as a blob URL; there is no
+// separate .js file to fetch at runtime.
+import SimWorker from '../sim/worker.ts?worker&inline';
 
 export type RunStatus = 'idle' | 'queued' | 'running' | 'done' | 'error';
 
@@ -48,7 +53,7 @@ export function useSimRunner() {
   useEffect(() => {
     const workers: Worker[] = [];
     for (let i = 0; i < POOL_SIZE; i++) {
-      const w = new Worker(new URL('../sim/worker.ts', import.meta.url), { type: 'module' });
+      const w = new SimWorker();
       const slot = i;
       w.onmessage = (e: MessageEvent<WorkerOut>) => {
         const msg = e.data;

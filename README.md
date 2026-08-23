@@ -18,12 +18,22 @@ planning or executive conversation.
 
 ```bash
 npm install
-npm run dev       # development server
-npm run build     # production build to dist/
-npm test          # headless plausibility harness (85 assertions)
+npm run dev          # development server on http://localhost:5173
+npm run build        # production build to dist/
+npm run build:single # one self-contained dist-single/index.html
+npm test             # headless plausibility harness (85 assertions)
 ```
 
+Open `http://localhost:5173` and the first scenario runs on load — no button to
+press. From there: pick a preset, drag the adoption sliders, toggle mechanisms
+on the left, and scrub the clock at the bottom of the chart column.
+
 Everything runs in the browser. There is no backend and no data leaves the page.
+
+`npm run build:single` inlines the markup, styles, app bundle and the simulation
+worker into a single `dist-single/index.html`. That file needs no server and no
+network — open it directly, email it, or drop it on any static host. It is the
+form to hand to someone who will not install Node.
 
 ---
 
