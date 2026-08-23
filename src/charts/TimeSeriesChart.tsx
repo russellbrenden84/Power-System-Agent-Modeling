@@ -338,7 +338,7 @@ export function TimeSeriesChart({
 
         {/* Threshold rules. */}
         {thresholds.map((th) => (
-          <g key={th.label}>
+          <g key={`${th.label}-${th.value}`}>
             <line
               x1={M.left}
               x2={M.left + plotW}
